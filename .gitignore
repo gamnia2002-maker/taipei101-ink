@@ -1,0 +1,6 @@
+codex-run*.log
+last1.txt
+prompt*.txt
+shots/r1-*
+shots/r2-*
+shots/geometry-*
