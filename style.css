@@ -43,13 +43,40 @@ button {
   height:100dvh;
   isolation:isolate
 }
-#paper {
+#sheets,#sheets canvas,#dusk,#flash {
   position:fixed;
   inset:0;
   width:100%;
   height:100%;
-  pointer-events:none;
-  z-index:0
+  pointer-events:none
+}
+#sheets {
+  z-index:0;
+  overflow:hidden
+}
+#paper-night,#paper-storm,#dusk,#flash,#disc {
+  opacity:0
+}
+#dusk {
+  background:linear-gradient(180deg,#8d86a61f 0,#d9a27a38 34%,#d9774a70 58%,#c9875640 72%,transparent 92%);
+  mix-blend-mode:multiply
+}
+#flash {
+  background:radial-gradient(120% 90% at 50% 20%,#fff,#dfe7f5 70%)
+}
+#disc {
+  position:absolute;
+  left:0;
+  top:0;
+  width:clamp(46px,6.4vw,92px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 42% 38%,#c9583f,#b5432f 62%,#a93d2b 92%);
+  box-shadow:0 0 0 1px #a93d2b33,0 0 60px 14px #c9583f38
+}
+#disc.moon {
+  background:radial-gradient(circle at 40% 38%,#fbf6e3,#ece3c5 60%,#d8cda9 95%);
+  box-shadow:0 0 0 1px #f4ecd044,0 0 70px 22px #e9e2c640
 }
 #scene {
   position:absolute;
@@ -637,4 +664,220 @@ input[type=range]::-moz-range-thumb {
   * {
     scroll-behavior:auto
   }
+}
+/* Sky controls sit on the upper edge of the timeline, clear of the tower. */
+.sky-bar {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:calc(100% + 10px);
+  display:flex;
+  justify-content:space-between;
+  pointer-events:none
+}
+.sky-group {
+  position:relative;
+  display:flex;
+  gap:8px;
+  pointer-events:auto
+}
+.sky-button,.sky-menu button {
+  width:44px;
+  height:52px;
+  padding:0;
+  border:0;
+  background:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  font-size:10px;
+  letter-spacing:.1em;
+  color:#66705f
+}
+.sky-button b,.sky-menu b {
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border:1px solid #9aa18c;
+  border-radius:50%;
+  background:#f4f2e9d9;
+  font-size:16px;
+  font-weight:500;
+  letter-spacing:0;
+  color:#3c4840
+}
+.sky-button:hover b,.sky-menu button:hover b {
+  border-color:#4d5c49
+}
+.sky-button.active b,.sky-menu [aria-pressed=true] b {
+  background:#4d5c49;
+  border-color:#4d5c49;
+  color:#f4f2e9
+}
+.sky-menu {
+  position:absolute;
+  left:0;
+  bottom:calc(100% + 8px);
+  display:flex;
+  gap:2px;
+  padding:9px 8px 4px;
+  background:#f4f2e9f2;
+  border:1px solid #b7bca756;
+  border-radius:2px
+}
+.sky-menu[hidden] {
+  display:none
+}
+.record {
+  position:absolute;
+  left:6.5%;
+  top:63%;
+  width:168px;
+  margin:0;
+  z-index:2;
+  pointer-events:none;
+  font-size:10px;
+  letter-spacing:.14em;
+  color:#6e786d
+}
+.record figcaption {
+  display:flex;
+  justify-content:space-between
+}
+.record figcaption span {
+  letter-spacing:.04em;
+  color:var(--ink)
+}
+.record canvas {
+  display:block;
+  width:100%;
+  height:54px;
+  margin:6px 0 5px
+}
+.record p {
+  margin:0;
+  display:flex;
+  align-items:center;
+  gap:6px
+}
+.record i {
+  width:14px;
+  height:2px;
+  background:var(--ink)
+}
+.record .ball-key {
+  background:var(--seal);
+  height:1px;
+  margin-left:8px
+}
+@media(max-width:1100px) {
+  .record {
+    left:5%;
+    top:44%;
+    width:130px
+  }
+}
+@media(max-width:600px) {
+  .record {
+    left:25px;
+    top:22.5%;
+    width:104px;
+    font-size:9px;
+    letter-spacing:.02em
+  }
+  .record p {
+    gap:4px;
+    white-space:nowrap
+  }
+  .record canvas {
+    height:40px
+  }
+  .sky-group {
+    gap:2px
+  }
+}
+@media(max-height:650px) {
+  .record {
+    display:none
+  }
+}
+/* Wet grey paper needs firmer type. */
+.gloom .eyebrow,.gloom .intro,.gloom .poem span,.gloom .scene-note,.gloom .record,.gloom .edition,.gloom .credit,.gloom .sky-button {
+  color:#3d463f
+}
+.gloom .poem span+span {
+  opacity:.85
+}
+/* Night: indigo sheet, gold line. */
+.masthead *,.poem span,.scene-note,.record,.edition,.credit,.timeline,.timeline *,.seal {
+  transition:color .8s,background-color .8s,border-color .8s
+}
+.dark {
+  --ink:#e9dfc2;
+  --muted:#aeb3ab;
+  --line:#5c6873;
+  --seal:#d9604c
+}
+.dark .eyebrow,.dark .intro,.dark .poem span,.dark .scene-note,.dark .record,.dark .edition,.dark .credit,.dark .sky-button {
+  color:#b9bcb0
+}
+.dark h1 {
+  text-shadow:none
+}
+.dark .title-rule,.dark .note-line {
+  background:#b89a5c
+}
+.dark .seal {
+  mix-blend-mode:normal
+}
+.dark .timeline {
+  background:#212c39e0;
+  border-color:#b89a5c40
+}
+.dark .stage-number,.dark .stage-copy p,.dark .progress-readout,.dark .icon-button,.dark .stage-ticks button,.dark .interaction-hint {
+  color:#a9afa8
+}
+.dark .stage-number {
+  border-color:#b89a5c50
+}
+.dark .icon-button.active,.dark .stage-ticks button.current,.dark .icon-button:hover {
+  color:#e9d9a8
+}
+.dark .play-button {
+  border-color:#b89a5c80
+}
+.dark .track-base {
+  background:#56626e
+}
+.dark .track-fill {
+  background:#cdb074
+}
+.dark input[type=range]::-webkit-slider-thumb {
+  background:#e0c88f;
+  border-color:#212c39;
+  box-shadow:0 0 0 1px #cdb07490
+}
+.dark input[type=range]::-moz-range-thumb {
+  background:#e0c88f;
+  border-color:#212c39;
+  box-shadow:0 0 0 1px #cdb07490
+}
+.dark .sky-button b,.dark .sky-menu b {
+  background:#212c39e0;
+  border-color:#b89a5c80;
+  color:#e9dfc2
+}
+.dark .sky-menu button {
+  color:#b9bcb0
+}
+.dark .sky-menu {
+  background:#212c39f5;
+  border-color:#b89a5c40
+}
+.dark .sky-button.active b,.dark .sky-menu [aria-pressed=true] b {
+  background:#cdb074;
+  border-color:#cdb074;
+  color:#212c39
 }

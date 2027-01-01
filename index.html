@@ -11,7 +11,14 @@
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
-  <canvas id="paper" aria-hidden="true"></canvas>
+  <div id="sheets" aria-hidden="true">
+    <canvas id="paper"></canvas>
+    <canvas id="paper-night"></canvas>
+    <div id="dusk"></div>
+    <div id="disc"></div>
+    <canvas id="paper-storm"></canvas>
+    <div id="flash"></div>
+  </div>
   <main id="experience" aria-label="台北101水墨建造互動場景">
     <div id="scene" aria-label="拖曳旋轉建築，雙指縮放" role="img"></div>
     <header class="masthead">
@@ -23,7 +30,24 @@
     <aside class="poem" aria-hidden="true"><span>層層向上</span><span>節節成山</span></aside>
     <div class="scene-note"><span class="note-line"></span><span id="scene-note">地之始</span></div>
     <div class="seal" id="seal" aria-label="台北一〇一印章"><span>台北</span><span>一〇一</span></div>
+    <figure class="record" aria-label="塔身與阻尼球擺動紀錄">
+      <figcaption>風振紀錄<span id="trace-note">阻尼球未裝</span></figcaption>
+      <canvas id="trace" aria-hidden="true"></canvas>
+      <p aria-hidden="true"><i class="tower-key"></i>塔頂<i class="ball-key"></i>阻尼球</p>
+    </figure>
     <section class="timeline" aria-label="建造進度控制">
+      <div class="sky-bar" role="group" aria-label="天候與聲響">
+        <div class="sky-group">
+          <button id="weather" class="sky-button" type="button" aria-label="選擇天氣" aria-expanded="false" aria-controls="weather-menu"><b id="weather-glyph">晴</b><span>天氣</span></button>
+          <button id="hour" class="sky-button" type="button" aria-label="選擇時辰" aria-expanded="false" aria-controls="hour-menu"><b id="hour-glyph">晨</b><span>時辰</span></button>
+          <div id="weather-menu" class="sky-menu" role="group" aria-label="天氣" hidden></div>
+          <div id="hour-menu" class="sky-menu" role="group" aria-label="時辰" hidden></div>
+        </div>
+        <div class="sky-group">
+          <button id="quake" class="sky-button" type="button" aria-label="模擬地震"><b>震</b><span>地震</span></button>
+          <button id="sound" class="sky-button" type="button" aria-label="開啟音效" aria-pressed="false"><b id="sound-glyph">靜</b><span>音效</span></button>
+        </div>
+      </div>
       <div class="stage-info" aria-live="polite" aria-atomic="true">
         <span class="stage-number" id="stage-number">〇一</span>
         <div class="stage-copy"><h2 id="stage-title">整地與基樁</h2><p id="stage-caption">基樁深入地層，筏式基礎漸次成形。</p></div>
